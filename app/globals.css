@@ -8,14 +8,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, sans-serif; color: var(--navy); background: white; }
-.hero { min-height: 440px; display: flex; align-items: center; padding: 48px 8%; background: var(--cream); }
-.hero-content { max-width: 600px; }
 .eyebrow { color: #956200; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
-.hero h1 { font-family: Georgia, serif; font-size: clamp(40px, 5vw, 72px); line-height: 1.08; margin: 12px 0; }
-.hero h1 span { color: var(--gold); }
-.hero-description { font-size: 18px; line-height: 1.6; margin-bottom: 24px; }
-.hero-button { display: inline-block; background: var(--navy); color: white; padding: 12px 22px; border-radius: 6px; font-weight: bold; text-decoration: none; }
-.hero-button:hover { background: #183b60; }
 #services { padding: 40px 8%; }
 #services h2 { font-family: Georgia, serif; font-size: 32px; }
 
@@ -58,3 +51,4 @@ body { margin: 0; font-family: Arial, sans-serif; color: var(--navy); background
   .logo-wordmark strong { font-size: 25px; }
   .logo-wordmark small { font-size: 8px; letter-spacing: 1px; }
 }
+
