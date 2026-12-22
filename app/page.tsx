@@ -1,22 +1,9 @@
+import Hero from "../components/Hero";
+
 export default function Home() {
   return (
     <main id="home">
-      <section className="hero">
-        <div className="hero-content">
-          <p className="eyebrow">WELCOME TO GOVGUIDE LK</p>
-          <h1>
-            Public services.
-            <br />
-            Clear guidance.
-            <br />
-            <span>For everyone.</span>
-          </h1>
-          <p className="hero-description">
-            Explore Sri Lanka&apos;s government services in one place.
-          </p>
-          <a href="#services" className="hero-button">Browse services</a>
-        </div>
-      </section>
+      <Hero />
       <section id="about" className="content-section">
         <p className="eyebrow">ABOUT THE GUIDE</p>
         <h2>About GovGuide LK</h2>
