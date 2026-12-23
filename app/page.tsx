@@ -1,4 +1,5 @@
 import Hero from "../components/Hero";
+import ServiceDirectory from "../components/ServiceDirectory";
 
 export default function Home() {
   return (
@@ -9,14 +10,7 @@ export default function Home() {
         <h2>About GovGuide LK</h2>
         <p>An independent guide to help citizens find public service information in Sri Lanka.</p>
       </section>
-      <section id="services" className="content-section">
-        <p className="eyebrow">SERVICE DIRECTORY</p>
-        <h2>Government Services</h2>
-        <p>The category directory will be added in a future update.</p>
-        <a href="https://www.gov.lk/government/eservices" target="_blank" rel="noopener noreferrer">
-          Browse official online services ↗
-        </a>
-      </section>
+      <ServiceDirectory />
       <section id="guides" className="content-section">
         <p className="eyebrow">GUIDES</p>
         <h2>Useful resources</h2>
