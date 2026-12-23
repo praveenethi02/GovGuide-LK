@@ -9,8 +9,6 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, sans-serif; color: var(--navy); background: white; }
 .eyebrow { color: #956200; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
-#services { padding: 40px 8%; }
-#services h2 { font-family: Georgia, serif; font-size: 32px; }
 
 
 /* Day 2: site navigation */
@@ -51,4 +49,5 @@ body { margin: 0; font-family: Arial, sans-serif; color: var(--navy); background
   .logo-wordmark strong { font-size: 25px; }
   .logo-wordmark small { font-size: 8px; letter-spacing: 1px; }
 }
+
 

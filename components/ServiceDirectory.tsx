@@ -1,0 +1,68 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { serviceCategories, type ServiceCategory } from "../lib/service-categories";
+import ServiceCard from "./ServiceCard";
+import styles from "./ServiceDirectory.module.css";
+
+export default function ServiceDirectory() {
+  const [selected, setSelected] = useState<ServiceCategory | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (selected && dialog && !dialog.open) dialog.showModal();
+  }, [selected]);
+
+  function openCategory(category: ServiceCategory) {
+    setSelected(category);
+
+  }
+
+  return (
+    <section id="services" className={styles.directory} aria-labelledby="services-title">
+      <div className={styles.container}>
+        <div className={styles.heading}>
+          <p className={styles.eyebrow}>SERVICE DIRECTORY</p>
+          <h2 id="services-title">Explore government services</h2>
+          <p>Choose a category to find official information and resources.</p>
+        </div>
+        <div className={styles.grid}>
+          {serviceCategories.map((category) => (
+            <ServiceCard key={category.id} category={category} onSelect={openCategory} />
+          ))}
+        </div>
+        <a className={styles.portalLink} href="https://www.gov.lk/government/eservices" target="_blank" rel="noopener noreferrer">
+          Browse all official online services ↗
+        </a>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className={styles.dialog}
+        aria-labelledby="category-title"
+        onClose={() => setSelected(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialogRef.current?.close();
+        }}
+      >
+        {selected && (
+          <div className={styles.dialogContent}>
+            <button type="button" className={styles.close} aria-label="Close category" onClick={() => dialogRef.current?.close()}>×</button>
+            <p className={styles.eyebrow}>OFFICIAL RESOURCES</p>
+            <h2 id="category-title">{selected.title}</h2>
+            <p>{selected.description}</p>
+            <ul className={styles.resourceList}>
+              {selected.resources.map((resource) => (
+                <li key={resource.url}>
+                  <a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.label} ↗</a>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.note}>Confirm current requirements with the responsible institution.</p>
+          </div>
+        )}
+      </dialog>
+    </section>
+  );
+}
+
