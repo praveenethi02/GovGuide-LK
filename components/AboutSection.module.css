@@ -1,0 +1,16 @@
+.section { padding: 54px 0; background: white; scroll-margin-top: 16px; }
+.container { width: min(1080px, 92%); margin-inline: auto; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(28px, 5vw, 64px); }
+.photoFrame { position: relative; min-height: 315px; overflow: hidden; border-radius: 10px; background: #e8edf1; }
+.photo { object-fit: cover; object-position: center; }
+.photoCaption { position: absolute; right: 10px; bottom: 10px; padding: 4px 8px; border-radius: 4px; background: #0a2141c7; color: white; font-size: 10px; }
+.copy { max-width: 510px; }
+.eyebrow { margin: 0 0 8px; color: #895900; font-size: 12px; font-weight: 800; letter-spacing: 1.6px; }
+.copy h2 { margin: 0 0 12px; color: var(--navy); font: bold clamp(29px, 3vw, 40px)/1.13 Georgia, serif; }
+.intro { color: #43546a; line-height: 1.65; }
+.principles { display: grid; gap: 9px; margin: 18px 0 21px; padding: 0; list-style: none; color: var(--navy); font-size: 14px; }
+.principles li { display: flex; align-items: center; gap: 9px; }
+.principles li span { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: #c78a13; color: white; font-size: 12px; font-weight: 700; }
+.button { display: inline-flex; align-items: center; gap: 9px; padding: 11px 17px; border-radius: 6px; background: var(--navy); color: white; font-size: 14px; font-weight: 700; text-decoration: none; }
+.button:hover { background: #183b60; }
+.button:focus-visible { outline: 3px solid #986300; outline-offset: 3px; }
+@media (max-width: 760px) { .section { padding: 34px 0; } .container { grid-template-columns: 1fr; gap: 22px; } .photoFrame { min-height: 235px; } }
