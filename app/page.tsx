@@ -1,25 +1,15 @@
+import AboutSection from "../components/AboutSection";
 import Hero from "../components/Hero";
+import ResourceHighlights from "../components/ResourceHighlights";
 import ServiceDirectory from "../components/ServiceDirectory";
 
 export default function Home() {
   return (
     <main id="home">
       <Hero />
-      <section id="about" className="content-section">
-        <p className="eyebrow">ABOUT THE GUIDE</p>
-        <h2>About GovGuide LK</h2>
-        <p>An independent guide to help citizens find public service information in Sri Lanka.</p>
-      </section>
+      <AboutSection />
       <ServiceDirectory />
-      <section id="guides" className="content-section">
-        <p className="eyebrow">GUIDES</p>
-        <h2>Useful resources</h2>
-        <ul>
-          <li><a href="https://online.ebmd.rgd.gov.lk/" target="_blank" rel="noopener noreferrer">Birth, marriage and death certificates ↗</a></li>
-          <li><a href="https://dmt.gov.lk/" target="_blank" rel="noopener noreferrer">Motor traffic services ↗</a></li>
-          <li><a href="https://results.exams.gov.lk/home.htm" target="_blank" rel="noopener noreferrer">Examination results ↗</a></li>
-        </ul>
-      </section>
+      <ResourceHighlights />
       <section id="help" className="content-section">
         <p className="eyebrow">HELP</p>
         <h2>Need assistance?</h2>
