@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { filterServiceCategories } from "../lib/filter-service-categories";
 import { serviceCategories, type ServiceCategory } from "../lib/service-categories";
 import ServiceCard from "./ServiceCard";
+import ServiceSearch from "./ServiceSearch";
 import styles from "./ServiceDirectory.module.css";
 
 export default function ServiceDirectory() {
   const [selected, setSelected] = useState<ServiceCategory | null>(null);
+  const [query, setQuery] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const filteredCategories = filterServiceCategories(serviceCategories, query);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -16,7 +20,6 @@ export default function ServiceDirectory() {
 
   function openCategory(category: ServiceCategory) {
     setSelected(category);
-
   }
 
   return (
@@ -27,11 +30,16 @@ export default function ServiceDirectory() {
           <h2 id="services-title">Explore government services</h2>
           <p>Choose a category to find official information and resources.</p>
         </div>
-        <div className={styles.grid}>
-          {serviceCategories.map((category) => (
-            <ServiceCard key={category.id} category={category} onSelect={openCategory} />
-          ))}
-        </div>
+        <ServiceSearch query={query} onQueryChange={setQuery} resultCount={filteredCategories.length} />
+        {filteredCategories.length > 0 ? (
+          <div className={styles.grid}>
+            {filteredCategories.map((category) => (
+              <ServiceCard key={category.id} category={category} onSelect={openCategory} />
+            ))}
+          </div>
+        ) : (
+          <p className={styles.emptyState}>No matching services. Try another keyword.</p>
+        )}
         <a className={styles.portalLink} href="https://www.gov.lk/government/eservices" target="_blank" rel="noopener noreferrer">
           Browse all official online services ↗
         </a>
@@ -65,4 +73,3 @@ export default function ServiceDirectory() {
     </section>
   );
 }
-

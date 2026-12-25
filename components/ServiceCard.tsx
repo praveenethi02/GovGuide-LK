@@ -9,7 +9,13 @@ type ServiceCardProps = {
 
 export default function ServiceCard({ category, onSelect }: ServiceCardProps) {
   return (
-    <button type="button" className={styles.card} onClick={() => onSelect(category)} aria-haspopup="dialog">
+    <button
+      type="button"
+      className={styles.card}
+      onClick={() => onSelect(category)}
+      aria-haspopup="dialog"
+      aria-label={`${category.title} services. ${category.description}`}
+    >
       <span className={styles.icon} data-category={category.id}><ServiceIcon name={category.id} /></span>
       <strong className={styles.cardTitle}>{category.title}</strong>
       <span className={styles.cardDescription}>{category.description}</span>
