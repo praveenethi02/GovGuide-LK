@@ -11,3 +11,4 @@
 .emptyState { margin: 0; padding: 26px 16px; border: 1px dashed #b9c5d1; border-radius: 8px; color: #43546a; text-align: center; background: #fff; }
 .visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 @media (max-width: 560px) { .searchArea { margin-bottom: 14px; } .searchBox { min-height: 46px; } }
+

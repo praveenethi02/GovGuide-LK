@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { filterServiceCategories } from "../lib/filter-service-categories";
 import { serviceCategories, type ServiceCategory } from "../lib/service-categories";
@@ -62,14 +63,15 @@ export default function ServiceDirectory() {
             <ul className={styles.resourceList}>
               {selected.resources.map((resource) => (
                 <li key={resource.url}>
-                  <a href={resource.url} target="_blank" rel="noopener noreferrer">{resource.label} ↗</a>
+                  <Link href={`/services/${resource.slug}`}>{resource.label} <span aria-hidden="true">→</span></Link>
                 </li>
               ))}
             </ul>
-            <p className={styles.note}>Confirm current requirements with the responsible institution.</p>
+            <p className={styles.note}>Choose a service for a step-by-step overview. Confirm current requirements with the responsible institution.</p>
           </div>
         )}
       </dialog>
     </section>
   );
 }
+
