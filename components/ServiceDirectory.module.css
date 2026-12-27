@@ -12,3 +12,14 @@
 .visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 @media (max-width: 560px) { .searchArea { margin-bottom: 14px; } .searchBox { min-height: 46px; } }
 
+
+.dialog { overflow-y: auto; }
+@media (max-width: 420px) {
+  .container { width: 92%; }
+  .grid { gap: 7px; }
+  .card { min-height: 176px; gap: 8px; padding: 13px 7px 11px; }
+  .cardTitle { font-size: 14px; }
+  .cardDescription { font-size: 12px; }
+  .searchBox { gap: 7px; padding-inline: 9px; }
+  .dialogContent { padding: 22px 18px; }
+}
