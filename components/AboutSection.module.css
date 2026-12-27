@@ -14,3 +14,10 @@
 .button:hover { background: #183b60; }
 .button:focus-visible { outline: 3px solid #986300; outline-offset: 3px; }
 @media (max-width: 760px) { .section { padding: 34px 0; } .container { grid-template-columns: 1fr; gap: 22px; } .photoFrame { min-height: 235px; } }
+
+@media (max-width: 420px) {
+  .container { width: 92%; }
+  .photoFrame { min-height: 205px; }
+  .copy h2 { font-size: 29px; }
+  .button { min-height: 44px; }
+}
