@@ -51,3 +51,25 @@ body { margin: 0; font-family: Arial, sans-serif; color: var(--navy); background
 }
 
 
+
+/* Day 8: shared small-screen refinements */
+html { scroll-padding-top: 14px; }
+body { min-width: 320px; }
+img, svg { max-width: 100%; }
+.content-section { padding: 36px max(5%, calc((100% - 1200px) / 2)); }
+.content-section h2 { font-size: clamp(26px, 5vw, 32px); }
+.content-section p, .content-section li { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .utility-content { min-height: 38px; flex-wrap: wrap; padding-block: 6px; }
+  .utility-content a { white-space: nowrap; }
+  .header-container { width: 92%; }
+  .content-section { padding-top: 30px; padding-bottom: 30px; }
+}
+@media (max-width: 380px) {
+  .utility-content { gap: 3px 10px; font-size: 10px; }
+  .logo-wordmark small { letter-spacing: .7px; }
+}
+
+.menu-toggle { min-width: 44px; min-height: 44px; }
+.nav-link { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 850px) { .nav-link { min-height: 44px; } .nav-cta { min-height: 44px; } }

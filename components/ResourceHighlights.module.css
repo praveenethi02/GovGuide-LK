@@ -16,3 +16,10 @@
 @media (max-width: 880px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card { min-height: 170px; } }
 @media (max-width: 580px) { .section { padding: 32px 0; } .heading { align-items: flex-start; flex-direction: column; gap: 12px; } .grid { gap: 8px; } .card { min-height: 185px; padding: 13px; } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+
+@media (max-width: 420px) {
+  .container { width: 92%; }
+  .grid { grid-template-columns: 1fr; gap: 9px; }
+  .card { min-height: 0; padding: 15px; }
+  .visit { padding-top: 12px; }
+}
