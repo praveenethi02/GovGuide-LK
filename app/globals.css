@@ -73,3 +73,8 @@ img, svg { max-width: 100%; }
 .menu-toggle { min-width: 44px; min-height: 44px; }
 .nav-link { min-height: 44px; display: inline-flex; align-items: center; }
 @media (max-width: 850px) { .nav-link { min-height: 44px; } .nav-cta { min-height: 44px; } }
+.language-switcher { display: inline-flex; align-items: center; gap: 4px; padding-left: 8px; }
+.language-option { min-width: 36px; min-height: 28px; padding: 3px 7px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: #e4edf7; font: inherit; cursor: pointer; }
+.language-option:hover, .language-option.is-selected { background: #ffffff24; color: white; }
+.language-option:focus-visible { outline: 2px solid #f2c363; outline-offset: 2px; }
+@media (max-width: 600px) { .language-switcher { padding-left: 0; } .language-option { min-height: 32px; } }

@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "./LanguageProvider";
+
 export const navigationItems = [
   { label: "Home", href: "/#home" },
   { label: "About", href: "/#about" },
@@ -6,27 +10,16 @@ export const navigationItems = [
   { label: "Guides", href: "/#guides" },
   { label: "Help", href: "/#help" },
 ];
+const keys = ["nav.home", "nav.about", "nav.services", "nav.guides", "nav.help"];
 
-type NavigationLinksProps = {
-  activeHash: string;
-  onNavigate: (hash: string) => void;
-};
-
-export default function NavigationLinks({ activeHash, onNavigate }: NavigationLinksProps) {
-  return navigationItems.map(({ label, href }) => {
+export default function NavigationLinks({ activeHash, onNavigate }: {
+  activeHash: string; onNavigate: (hash: string) => void;
+}) {
+  const { t } = useLanguage();
+  return navigationItems.map(({ href }, index) => {
     const hash = href.slice(1);
     const active = activeHash === hash;
-    return (
-      <Link
-        key={href}
-        href={href}
-        className={active ? "nav-link is-active" : "nav-link"}
-        aria-current={active ? "location" : undefined}
-        onClick={() => onNavigate(hash)}
-      >
-        {label}
-      </Link>
-    );
+    return <Link key={href} href={href} className={active ? "nav-link is-active" : "nav-link"}
+      aria-current={active ? "location" : undefined} onClick={() => onNavigate(hash)}>{t(keys[index])}</Link>;
   });
 }
-
