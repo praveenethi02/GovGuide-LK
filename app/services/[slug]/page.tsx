@@ -15,7 +15,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const guide = getServiceGuide(slug);
   if (!guide) return { title: "Service guide not found | GovGuide LK" };
-  return { title: `${guide.title} guide | GovGuide LK`, description: guide.summary };
+  return { title: `${guide.title} guide`, description: guide.summary, alternates: { canonical: `/services/${guide.slug}` } };
 }
 
 export default async function ServiceGuidePage({
@@ -28,3 +28,4 @@ export default async function ServiceGuidePage({
   if (!guide) notFound();
   return <ServiceGuideDetails guide={guide} />;
 }
+
