@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { translate, type Language } from "../lib/translations";
 
 type LanguageContextValue = { language: Language; setLanguage: (language: Language) => void; t: (key: string) => string };
@@ -22,6 +22,10 @@ function getServerLanguage(): Language { return "en"; }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const language = useSyncExternalStore(subscribe, getLanguage, getServerLanguage);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   function setLanguage(next: Language) {
     window.localStorage.setItem("govguide-language", next);
